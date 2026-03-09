@@ -1,0 +1,163 @@
+@tailwind base;
+  @tailwind components;
+  @tailwind utilities;
+
+  @keyframes wave {
+    0%, 100% { transform: rotate(0deg); }
+    25% { transform: rotate(20deg); }
+    75% { transform: rotate(-10deg); }
+  }
+
+  .animate-wave {
+    animation: wave 1s ease-in-out infinite;
+  }
+
+  /* Ensure our custom cursor element is always on top */
+  div[id*="cursor"],
+  div[id*="initial-cursor"] {
+    z-index: 999999 !important;
+    pointer-events: none !important;
+    position: fixed !important;
+  }
+
+  /* Special handling for cursor elements to ensure they're always visible */
+  div[style*="backdrop-filter: invert(100%)"] {
+    z-index: 999999 !important;
+    pointer-events: none !important;
+  }
+
+  /* Ensure iframe doesn't block cursor visibility */
+  iframe {
+    position: relative;
+    z-index: auto;
+  }
+
+  /* Make sure cursor works over all content */
+  body * {
+    /* Allow cursor to be visible */
+    position: relative;
+    max-width: 100vw; /* Prevent children from exceeding viewport width */
+    box-sizing: border-box;
+  }
+
+  /* Exception for fixed backgrounds and modal scroll area */
+  body > div[class*="fixed"],
+  body > div[class*="fixed"] *,
+  .modal-scroll-area {
+    position: static;
+  }
+  
+  body > div[class*="fixed"] {
+    position: fixed !important;
+  }
+
+  /* Preserve absolute positioning for specific elements */
+  .floating-dock-container > div,
+  [data-modal-wrapper] button.absolute,
+  [data-modal-wrapper] .absolute {
+    position: absolute !important;
+  }
+  
+  .floating-dock-container {
+    position: relative !important;
+  }
+
+  /* Override any z-index conflicts for cursor visibility */
+  [data-testid="embed-iframe"] {
+    z-index: 1 !important;
+  }
+
+
+  @layer base {
+    :root {
+
+      --background: 0 0% 8%; /* 141414 night - dark space background */
+      --foreground: 0 0% 100%; /* ffffff white text on dark background */
+
+      --card: 0 0% 8%; /* dark space background */
+      --card-foreground: 0 0% 100%; /* white text */
+
+      --popover: 0 0% 8%; /* dark space background */
+      --popover-foreground: 0 0% 100%; /* white text */
+
+      --primary: 210 100% 56%; /* 1f8fff Dodger blue */
+      --primary-foreground: 60 9.1% 97.8%;
+
+      --secondary: 282, 100%, 81%; /*  e2a0ff / 332 93% 67%; f95ca4 brilliant rose / 332 92% 80% fb9dc9 carnation pink*/
+      --secondary-foreground: 24 9.8% 10%; /* 1c197 eerie black */
+
+      --muted: 0 0% 15%; /* dark muted background */
+      --muted-foreground: 0 0% 70%; /* lighter text for muted elements */
+
+      --accent: 0 0% 15%; /* dark accent */
+      --accent-foreground: 0 0% 100%; /* white text */
+
+      --destructive: 2 100% 50%; /* ff0800 candy apple red */
+      --destructive-foreground: 60 9.1% 97.8%;
+
+      --border: 0 0% 20%; /* dark borders */
+      --input: 0 0% 15%; /* dark input backgrounds */
+      --ring: 210 100% 56%; /* blue ring for focus */
+    }
+
+    .dark {
+      --background:0 0% 8%;
+      --foreground: 0 0% 100%;
+
+      --card:20 14.3% 4.1%  0 0% 100%;
+      --card-foreground: 0 0% 100%;
+
+      --popover: 20 14.3% 4.1%;
+      --popover-foreground: 0 0% 100%;
+
+      --primary: 210 100% 56%;
+      --primary-foreground: 60 9.1% 97.8%;
+
+      --secondary: 282, 100%, 81%;
+      --secondary-foreground: 24 9.8% 10%;
+
+      --muted: 293 33% 91%;
+      --muted-foreground: 25 5.3% 44.7%;
+
+      --accent: 60 4.8% 95.9%;
+      --accent-foreground: 24 9.8% 10%;
+
+      --destructive: 2 100% 50%; /* ff0800 candy apple red */
+      --destructive-foreground: 60 9.1% 97.8%;
+
+      --border: 217.2 32.6% 17.5%;
+      --input: 217.2 32.6% 17.5%;
+      --ring: 212.7 26.8% 83.9%;
+    }
+  }
+
+  @layer base {
+    * {
+      @apply border-border;
+    }
+    html, body {
+      overflow-x: hidden; /* Prevent horizontal overflow lines on mobile */
+      -ms-overflow-style: none; /* IE and Edge */
+      scrollbar-width: none; /* Firefox */
+    }
+    body::-webkit-scrollbar {
+      display: none; /* Chrome, Safari, and Opera */
+      width: 0;
+      height: 0;
+    }
+    html, body, :not(input):not(textarea):not([contenteditable="true"]) {
+      -webkit-user-select: none;
+      -moz-user-select: none;
+      -ms-user-select: none;
+      user-select: none;
+    }
+    body {
+      @apply bg-transparent text-foreground font-orbitron;
+    }
+  }
+
+  /* Font utility classes using CSS variables from next/font */
+  @layer utilities {
+    .font-orbitron { font-family: var(--font-orbitron), ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, "Apple Color Emoji", "Segoe UI Emoji"; }
+    .font-oxanium { font-family: var(--font-oxanium), ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, "Apple Color Emoji", "Segoe UI Emoji"; }
+  }
