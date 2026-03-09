@@ -39,7 +39,7 @@ const experiences: ExperienceItem[] = [
     date: 'Apr. 2025 – Feb. 2026',
     highlights: [
       'Migrated backend from Firebase to Express.js on Google Cloud Run',
-      'Built tournament features in React Native with PostGIS geo-indexing',
+      'Built tournament and player features in React Native with PostGIS geo-indexing',
       'Executed a NoSQL to PostgreSQL migration'
     ]
   },
