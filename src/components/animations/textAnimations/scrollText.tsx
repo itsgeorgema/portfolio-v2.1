@@ -142,7 +142,7 @@ export function LetterCollision() {
 
   return (
     <div ref={containerRef} className="scroll-smooth relative">
-      <div className="mx-auto mt-16 flex h-screen w-full max-w-[1600px] flex-col justify-center px-6 sm:px-10 md:px-14 lg:px-20">
+      <div className="mx-auto mt-16 flex h-screen w-full max-w-[1600px] flex-col justify-center px-4 sm:px-10 md:px-14 lg:px-20">
         <div className="flex flex-wrap p-0">
           <LetterDisplay word={greetingFirst} />
           <div className="w-2 xs:w-4 sm:w-10"></div>
@@ -183,7 +183,7 @@ export function LetterCollision() {
           </button>
         </div>
       </div>
-      <div className="mx-auto flex w-full max-w-[1600px] flex-wrap px-6 sm:px-10 md:px-14 lg:px-20">
+      <div className="mx-auto flex w-full max-w-[1600px] flex-wrap px-4 sm:px-10 md:px-14 lg:px-20">
         <LetterDisplay word={sentence3} />
       </div>
       {/* Add spacing after sentence3 to prevent overlap with next sections - further reduced on mobile */}
